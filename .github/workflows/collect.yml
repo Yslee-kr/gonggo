@@ -1,0 +1,31 @@
+# GitHub 서버에서 잡코리아 공고를 수집해 이 저장소에 올린다(노트북이 꺼져 있어도 동작).
+# 한국시간 10:50·17:50 예약(GitHub 사정으로 늦게 시작될 수 있음). 클라우드 게시 작업은 12:19·19:19.
+name: collect
+on:
+  schedule:
+      - cron: '50 23,2,4,9 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/collect.yml']
+permissions:
+  contents: write
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 lxml
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python run_update.py
+          cat run.log

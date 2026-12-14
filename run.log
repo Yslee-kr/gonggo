@@ -1,0 +1,5 @@
+2026-12-26 20:19:43 start
+2026-12-26 20:19:43 git pull --ff-only -> 0 Already up to date.
+2026-12-26 20:23:25 python collect.py list -> 0 목록 65897 건, 실패 쪽 0 / 사람인 54516 건, 실패 쪽 0 221 s
+2026-12-26 20:23:51 python collect.py finish -> 0 }
+2026-12-26 20:23:51 result ok=True 정상
